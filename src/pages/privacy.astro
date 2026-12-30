@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { KEEP_DAYS } from "../server/automations.ts";
+---
+<Base title="Privacy, Common-Grounds Cafe" description="What this site keeps when you order, for how long, and what it never asks for.">
+  <div class="wrap alone"><div class="slip"><h1>Privacy</h1>
+    <h2>What we keep</h2><p>Your name, your mobile or email, and what you ordered.</p>
+    <h2>Why</h2><p>To make your order. Nothing else, and it is not shared or sold.</p>
+    <h2>How long</h2><p>Orders and messages are deleted automatically {KEEP_DAYS} days after their date.</p>
+    <h2>What we never ask for</h2><p>Card numbers. Payments run on PayMongo's own page, in test mode only.</p>
+    <h2>Cookies</h2><p>No tracking and no ads. Only the owner's login uses a cookie. The name for your cup and your unfinished order stay in your browser until you close the tab.</p>
+    <h2>Your rights</h2><p>Under the Data Privacy Act of 2012 (RA 10173) you can ask to see, correct or delete your details. Message <a href="https://www.instagram.com/commongrounds.lb/">@commongrounds.lb</a>.</p>
+  </div></div>
+</Base>
+<style>.slip h2 { font-size: var(--step-1); margin-bottom: -0.6rem; margin-top: 0.6rem; }</style>

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: common-grounds-cafe
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    # The database lives on the free plan's temporary disk, so test orders clear when the site sleeps.
+    startCommand: PUBLIC_ORIGIN=$RENDER_EXTERNAL_URL npm start
+    healthCheckPath: /privacy
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: HOST
+        value: 0.0.0.0

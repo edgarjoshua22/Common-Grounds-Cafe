@@ -1,0 +1,57 @@
+@font-face {
+  font-family: Archivo;
+  src: url("/fonts/archivo-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0-FF, U+131, U+152-153, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2212;
+}
+@font-face {
+  font-family: Archivo;
+  src: url("/fonts/archivo-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+20B1;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial");
+  size-adjust: 99%;
+  ascent-override: 89%;
+  descent-override: 21%;
+}
+
+:root {
+  /* One dark room for the whole site: near black, cream, and the glow of roasted coffee. */
+  --dark: oklch(0.17 0.008 60);
+  --cream: #fff9ea;
+  --cream-warm: #ffdfae;
+  --glow: #7a4a28;
+  --card: color-mix(in oklab, var(--cream) 7%, var(--dark));
+  --lift: color-mix(in oklab, var(--cream) 14%, var(--dark));
+  --line: color-mix(in oklab, var(--cream) 18%, transparent);
+  --soft: color-mix(in oklab, var(--cream) 72%, transparent);
+  --orange: oklch(0.74 0.165 58);
+  --error: oklch(0.78 0.12 28);
+
+  /* The font of the Common-Grounds name, for everything. Never handwriting. */
+  --text: Archivo, "Archivo Fallback", sans-serif;
+
+  --round: 1.2rem;
+
+  --step--1: clamp(0.875rem, 0.86rem + 0.08vw, 0.94rem);
+  --step-0: clamp(1rem, 0.94rem + 0.28vw, 1.1875rem);
+  --step-1: clamp(1.2rem, 1.07rem + 0.57vw, 1.58rem);
+  --step-2: clamp(1.5rem, 1.25rem + 1.1vw, 2.2rem);
+  --step-3: clamp(2rem, 1.45rem + 2.4vw, 3.6rem);
+  --step-4: clamp(2.7rem, 1.6rem + 4.9vw, 6rem);
+
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2.5rem;
+  --s5: 4rem;
+  --s6: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --gutter: clamp(1rem, 0.4rem + 2.8vw, 3rem);
+  --wide: 78rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}

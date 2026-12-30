@@ -1,0 +1,10 @@
+---
+// The cafe's two-mug logo, redrawn: one mug is only an outline until someone joins.
+const { filled = false, title = "" } = Astro.props;
+const mug =
+  "M4 14 H36 V40 Q36 50 26 50 H14 Q4 50 4 40 Z M36 20 H42 Q50 20 50 29 Q50 38 42 38 H36 V33 H41 Q45 33 45 29 Q45 25 41 25 H36 Z";
+---
+<svg class="mugs" viewBox="0 0 96 72" role={title ? "img" : undefined} aria-label={title || undefined} aria-hidden={title ? undefined : "true"}>
+  <g transform="translate(52 20) scale(-1 1)"><path class:list={["mug-open", { "is-filled": filled }]} d={mug} fill="none" stroke="currentColor" stroke-width="2" fill-rule="evenodd" /></g>
+  <g transform="translate(43 13)"><path d={mug} fill="currentColor" fill-rule="evenodd" /><path d="M13 9 q-4 -4 0 -8 M20 9 q-4 -5 0 -10 M27 9 q-4 -4 0 -8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></g>
+</svg>

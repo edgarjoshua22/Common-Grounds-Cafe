@@ -1,0 +1,19 @@
+{
+  "name": "Common-Grounds Cafe",
+  "timezone": "Asia/Manila",
+  "instagram": "https://www.instagram.com/commongrounds.lb/",
+  "pickup": {
+    "leadMinutes": 15,
+    "slotMinutes": 15,
+    "maxDaysAhead": 2,
+    "holdMinutes": 15
+  },
+  "payment": {
+    "methods": [
+      "GCash",
+      "card"
+    ],
+    "note": "Pickup orders are paid online before we make them. On this site payments are tests."
+  },
+  "ownBeans": "Yes, bring your own beans. We can brew them together, as a pour over or cold brew."
+}

@@ -1,0 +1,6 @@
+---
+import { placeFrom } from "../data/places.ts";
+
+// The cafe takes orders, not table bookings. Old links land on the menu.
+return Astro.redirect(`/menu?branch=${placeFrom(Astro.url).id}`, 301);
+---

@@ -1,0 +1,62 @@
+---
+import Desk from "../components/Desk.astro";
+import Mugs from "../components/Mugs.astro";
+import cafe from "../data/cafe.json";
+import { places } from "../data/places.ts";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: object;
+  noindex?: boolean;
+  /** Only the name and one button at the top. */
+  quiet?: boolean;
+}
+const { title, description, jsonLd, noindex, quiet } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  ["/menu", "Menu and order"],
+  ["/our-ground", "Our ground"],
+  ["/visit", "Visit"],
+];
+const here = (href: string) =>
+  path === href ? "page" : path.startsWith(`${href}/`) ? "true" : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL("/img/share.jpg", process.env.PUBLIC_ORIGIN || Astro.url).href} />
+    <meta name="theme-color" content="#120e0b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Common-Grounds Cafe, home"><Mugs /><span>Common-<br />Grounds</span></a>
+        <nav class="nav" aria-label="Main"><ul>{!quiet && links.slice(1).map(([href, label]) => <li><a href={href} aria-current={here(href)}>{label}</a></li>)}<li><a class="pill" href={path === "/menu" ? "#order" : "/menu"} data-order>Order</a></li></ul></nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <div><h2>Four places</h2><ul>{places.map((p) => <li><a href={`/visit/${p.id}`}>{p.name}</a>, {p.hoursText}</li>)}</ul></div>
+        <div><h2>Come in</h2><ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}<li><button type="button" data-desk>Ask us</button></li><li><a href="/privacy">Privacy</a></li><li><a href="/owner/sample">For owners: sample dashboard</a></li></ul></div>
+        <div><h2>The real thing</h2><p>Common-Grounds opened in 2022. The coffee photos, clips, cups, shirts and coffee menu are from the cafe itself. The room pictures, the other branches, most of the pastries and a few prices were made for this site.</p><a href={cafe.instagram}>@commongrounds.lb on Instagram</a></div>
+      </div>
+      <p class="wrap about">Portfolio project. Los Baños was real, now closed. The other branches are concepts and payments are tests.</p>
+    </footer>
+    <Desk />
+  </body>
+</html>

@@ -1,0 +1,34 @@
+---
+import Board from "../../components/Board.astro";
+import { places } from "../../data/places.ts";
+import Base from "../../layouts/Base.astro";
+import { getDb } from "../../server/db.ts";
+import { COOKIE, dashboard, isOwner } from "../../server/owner.ts";
+
+const owner = isOwner(getDb(), Astro.cookies.get(COOKIE)?.value);
+const branch = places.find((p) => p.id === Astro.url.searchParams.get("branch"))?.id;
+Astro.response.headers.set("Cache-Control", "no-store");
+---
+<Base title="Owner, Common-Grounds Cafe" description="Owner dashboard." noindex>
+  <div class:list={["wrap", owner ? "inside" : "alone"]}>
+    {owner ? <><div class="bar"><h1>Today at Common-Grounds</h1><button class="btn" type="button" data-post="/api/owner/logout">Log out</button></div><Board data={dashboard(getDb(), Date.now(), branch)} {branch} path="/owner" /></> :
+      <form id="login" class="slip"><h1>Owner login</h1><label>Password<input type="password" name="password" autocomplete="current-password" required maxlength="200" /></label><p id="login-error" class="error" role="alert" hidden></p><button class="btn btn-main" type="submit">Log in</button><p>Just looking? <a href="/owner/sample">See the dashboard with sample data</a>.</p></form>}
+  </div>
+</Base>
+<script>
+  import "../../scripts/act.ts";
+  import { send } from "../../scripts/client.ts";
+  const form = document.querySelector<HTMLFormElement>("#login");
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const error = document.querySelector<HTMLElement>("#login-error")!;
+    try {
+      await send("/api/owner/login", { password: new FormData(form).get("password") });
+      location.reload();
+    } catch (err) {
+      error.textContent = (err as Error).message;
+      error.hidden = false;
+    }
+  });
+</script>
+<style>.inside { padding-block: 7.5rem var(--s5); } .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s2); margin-bottom: var(--s3); } .bar h1 { font-size: var(--step-3); }</style>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  name: string;
+  width: number;
+  height: number;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  first?: boolean;
+}
+const {
+  name,
+  width,
+  height,
+  alt,
+  sizes = "(max-width: 44rem) 100vw, 50vw",
+  class: cls,
+  first = false,
+} = Astro.props;
+const set = (ext: string) => `/img/${name}-560.${ext} 560w, /img/${name}-${width}.${ext} ${width}w`;
+---
+<picture class={cls}><source type="image/avif" srcset={set("avif")} sizes={sizes} /><img src={`/img/${name}-${width}.webp`} srcset={set("webp")} sizes={sizes} {width} {height} alt={alt} loading={first ? "eager" : "lazy"} fetchpriority={first ? "high" : undefined} decoding="async" /></picture>

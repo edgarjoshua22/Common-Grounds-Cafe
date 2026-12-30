@@ -1,0 +1,6 @@
+[
+  { "id": "los-banos", "name": "Los Baños", "concept": false, "address": "Centtro Mall, E. Lopez Avenue, Los Baños, Laguna", "hours": { "open": "07:00", "close": "23:00", "days": [0, 1, 2, 3, 4, 5, 6] }, "aliases": ["elbi", "lb", "uplb", "laguna"] },
+  { "id": "maginhawa", "name": "Maginhawa", "concept": true, "address": "Maginhawa Street, Quezon City", "hours": { "open": "07:00", "close": "23:00", "days": [0, 1, 2, 3, 4, 5, 6] }, "aliases": ["qc", "quezon city", "diliman"] },
+  { "id": "bgc", "name": "BGC", "concept": true, "address": "Bonifacio Global City, Taguig", "hours": { "open": "07:00", "close": "23:00", "days": [0, 1, 2, 3, 4, 5, 6] }, "aliases": ["taguig", "the fort", "bonifacio"] },
+  { "id": "tagaytay", "name": "Tagaytay", "concept": true, "address": "Tagaytay Ridge, Cavite", "hours": { "open": "06:00", "close": "21:00", "days": [0, 1, 2, 3, 4, 5, 6] }, "aliases": ["cavite", "taal", "ridge"] }
+]

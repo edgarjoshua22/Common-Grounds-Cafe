@@ -1,0 +1,670 @@
+{
+  "currency": "PHP",
+  "sources": {
+    "menu-2023": "Printed menu in the cafe's Instagram MENU highlight; prices as shown",
+    "instagram": "Drink is on the cafe's Instagram",
+    "owner": "Named by the owner",
+    "new-idea": "Added for this site; name and price are ours, not from the cafe"
+  },
+  "sections": [
+    {
+      "id": "espresso",
+      "name": "Espresso",
+      "items": [
+        {
+          "id": "common-latte",
+          "name": "Common Latte",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 129
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 139
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ],
+          "note": "Our signature blend, and the one people come back for.",
+          "bestSeller": true,
+          "latteArt": true
+        },
+        {
+          "id": "americano",
+          "name": "Americano",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 95
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 110
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 115
+            }
+          ],
+          "contains": []
+        },
+        {
+          "id": "cafe-latte",
+          "name": "Cafe Latte",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 119
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 129
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 139
+            }
+          ],
+          "contains": [
+            "milk"
+          ],
+          "latteArt": true
+        },
+        {
+          "id": "spanish-latte",
+          "name": "Spanish Latte",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 129
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 139
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ],
+          "note": "Milk concentrate, milk, espresso.",
+          "favourite": true,
+          "latteArt": true
+        },
+        {
+          "id": "caramel-macchiato",
+          "name": "Caramel Macchiato",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 129
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 139
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ],
+          "favourite": true
+        },
+        {
+          "id": "hazelnut-latte",
+          "name": "Hazelnut Latte",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 129
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 139
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk",
+            "nuts"
+          ]
+        },
+        {
+          "id": "french-vanilla-latte",
+          "name": "French Vanilla Latte",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 129
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 139
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ]
+        },
+        {
+          "id": "salted-caramel-latte",
+          "name": "Salted Caramel Latte",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 129
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 139
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ]
+        },
+        {
+          "id": "cheesecake-latte",
+          "name": "Cheesecake Latte",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 129
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 139
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ]
+        },
+        {
+          "id": "mocha-latte",
+          "name": "Mocha Latte",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 129
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 139
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ]
+        },
+        {
+          "id": "white-mocha-latte",
+          "name": "White Mocha Latte",
+          "source": "menu-2023",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 129
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 139
+            },
+            {
+              "id": "iced-venti",
+              "label": "Iced venti",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barista",
+      "name": "Barista creations",
+      "items": [
+        {
+          "id": "orange-espresso",
+          "name": "Orange Espresso",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 149
+            }
+          ],
+          "contains": [],
+          "source": "instagram",
+          "note": "Orange underneath, espresso on top. The owner's own.",
+          "favourite": true
+        },
+        {
+          "id": "apple-espresso",
+          "name": "Apple Espresso",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 149
+            }
+          ],
+          "contains": [],
+          "source": "instagram",
+          "priceSource": "new-idea"
+        },
+        {
+          "id": "oat-tiramisu-latte",
+          "name": "Oat Tiramisu Latte",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 169
+            }
+          ],
+          "contains": [
+            "oats"
+          ],
+          "source": "instagram",
+          "priceSource": "new-idea",
+          "note": "By barista Marx."
+        },
+        {
+          "id": "cinnamon-latte",
+          "name": "Cinnamon Latte",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 159
+            }
+          ],
+          "contains": [
+            "milk"
+          ],
+          "source": "instagram",
+          "priceSource": "new-idea"
+        },
+        {
+          "id": "buko-coffee",
+          "name": "Buko Coffee",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 159
+            }
+          ],
+          "contains": [],
+          "source": "owner",
+          "priceSource": "new-idea",
+          "note": "Young coconut and espresso."
+        },
+        {
+          "id": "nutella-latte",
+          "name": "Nutella Latte",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 169
+            }
+          ],
+          "contains": [
+            "milk",
+            "nuts",
+            "soy"
+          ],
+          "source": "owner",
+          "priceSource": "new-idea"
+        }
+      ]
+    },
+    {
+      "id": "matcha",
+      "name": "Matcha and milk",
+      "items": [
+        {
+          "id": "matcha-latte",
+          "name": "Matcha Latte",
+          "sizes": [
+            {
+              "id": "hot",
+              "label": "Hot",
+              "price": 139,
+              "priceSource": "new-idea"
+            },
+            {
+              "id": "iced-grande",
+              "label": "Iced grande",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ],
+          "source": "menu-2023",
+          "note": "Whisked to order. The hot one gets latte art too.",
+          "bestSeller": true,
+          "latteArt": true
+        },
+        {
+          "id": "ichigo-latte",
+          "name": "Ichigo Latte",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ],
+          "source": "menu-2023"
+        },
+        {
+          "id": "blueberry-latte",
+          "name": "Blueberry Latte",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ],
+          "source": "menu-2023"
+        },
+        {
+          "id": "chocolate-latte",
+          "name": "Chocolate Latte",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 149
+            }
+          ],
+          "contains": [
+            "milk"
+          ],
+          "source": "menu-2023"
+        }
+      ]
+    },
+    {
+      "id": "bread",
+      "name": "Pastries and bread",
+      "items": [
+        {
+          "id": "croissant",
+          "name": "Croissant",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 120
+            }
+          ],
+          "contains": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "source": "new-idea",
+          "note": "All butter, baked dark.",
+          "vegetarian": true
+        },
+        {
+          "id": "carrot-cake",
+          "name": "Carrot Cake",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 185
+            }
+          ],
+          "contains": [
+            "wheat",
+            "milk",
+            "egg",
+            "nuts"
+          ],
+          "source": "new-idea",
+          "note": "A small one, with cream cheese and walnut crumbs.",
+          "vegetarian": true
+        },
+        {
+          "id": "strawberry-chocolate-cake",
+          "name": "Strawberry Chocolate Cake",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 210
+            }
+          ],
+          "contains": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "source": "new-idea",
+          "note": "Chocolate cream under sliced strawberries.",
+          "vegetarian": true
+        },
+        {
+          "id": "buko-pie-slice",
+          "name": "Buko Pie Slice",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 110
+            }
+          ],
+          "contains": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "source": "new-idea",
+          "note": "The Los Baños classic, by the slice.",
+          "vegetarian": true
+        },
+        {
+          "id": "cinnamon-roll",
+          "name": "Cinnamon Roll",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 120
+            }
+          ],
+          "contains": [
+            "wheat",
+            "milk",
+            "egg"
+          ],
+          "source": "new-idea",
+          "note": "Cream cheese on top. Goes with the Cinnamon Latte.",
+          "vegetarian": true
+        },
+        {
+          "id": "coffee-pandesal",
+          "name": "Coffee Butter Pandesal",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 75
+            }
+          ],
+          "contains": [
+            "wheat",
+            "milk"
+          ],
+          "source": "new-idea",
+          "note": "Two warm rolls, whipped coffee butter.",
+          "vegetarian": true
+        },
+        {
+          "id": "kesong-puti-toast",
+          "name": "Kesong Puti Toast",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 185
+            }
+          ],
+          "contains": [
+            "wheat",
+            "milk"
+          ],
+          "source": "new-idea",
+          "note": "Laguna white cheese, tomato, basil, thick toast.",
+          "vegetarian": true
+        },
+        {
+          "id": "tuna-overload",
+          "name": "Tuna Overload Sandwich",
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 185
+            }
+          ],
+          "contains": [
+            "fish",
+            "wheat",
+            "egg"
+          ],
+          "source": "instagram",
+          "priceSource": "new-idea",
+          "note": "Tuna, greens, tomato, stacked on wheat.",
+          "favourite": true
+        }
+      ]
+    }
+  ],
+  "addOns": [
+    {
+      "id": "espresso-shot",
+      "name": "Espresso shot",
+      "price": 40
+    },
+    {
+      "id": "oat",
+      "name": "Oat milk",
+      "price": 39
+    },
+    {
+      "id": "soy",
+      "name": "Soy milk",
+      "price": 39
+    },
+    {
+      "id": "non-fat",
+      "name": "Non-fat milk",
+      "price": 39
+    },
+    {
+      "id": "syrup",
+      "name": "Syrup pump",
+      "price": 30
+    },
+    {
+      "id": "sauce",
+      "name": "Sauce pump",
+      "price": 25
+    }
+  ],
+  "addOnSections": [
+    "espresso",
+    "barista",
+    "matcha"
+  ]
+}

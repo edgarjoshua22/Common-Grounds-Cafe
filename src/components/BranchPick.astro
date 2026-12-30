@@ -1,0 +1,23 @@
+---
+import { places } from "../data/places.ts";
+
+interface Props {
+  path: string;
+  current?: string;
+  label: string;
+  all?: string;
+}
+const { path, current, label, all } = Astro.props;
+---
+<nav class="pick" aria-label={label}><ul>
+  {all && <li><a href={path} aria-current={current ? undefined : "true"}>{all}</a></li>}
+  {places.map((p) => <li><a href={`${path}?branch=${p.id}`} aria-current={p.id === current ? "true" : undefined}>{p.name}</a></li>)}
+</ul></nav>
+<style>
+  .pick { view-transition-name: pick; }
+  .pick ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pick a { display: flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.4rem 1.1rem; border-radius: 99px; background: var(--lift); font-weight: 680; text-decoration: none; }
+  .pick a[aria-current] { background: var(--cream); color: var(--dark); }
+  @media (hover: hover) and (pointer: fine) { .pick a:not([aria-current]):hover { background: color-mix(in oklab, var(--cream) 22%, var(--dark)); } }
+  @media (max-width: 30rem) { .pick ul { display: grid; grid-template-columns: 1fr 1fr; } }
+</style>

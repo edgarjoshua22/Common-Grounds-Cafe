@@ -1,0 +1,87 @@
+---
+import menu from "../data/menu.json";
+import { places } from "../data/places.ts";
+import { clock, dayName, peso } from "../scripts/client.ts";
+import { type Dashboard, describe } from "../server/owner.ts";
+import BranchPick from "./BranchPick.astro";
+
+interface Props {
+  data: Dashboard;
+  demo?: boolean;
+  branch?: string;
+  path: string;
+}
+const { data: d, demo = false, branch, path } = Astro.props;
+const step: Record<string, string> = {
+  paid: "Start making",
+  preparing: "Mark ready",
+  ready: "Handed over",
+};
+const label: Record<string, string> = {
+  paid: "New",
+  preparing: "Making",
+  ready: "Ready",
+  collected: "Collected",
+  refund_due: "Refund due",
+};
+const kinds: Record<string, string> = {
+  "order-paid": "Order paid",
+  "order-ready": "Order ready",
+  "order-refund": "Refund notice",
+  "closing-report": "Closing report",
+  messenger: "Messenger reply",
+};
+const addOn = new Map(menu.addOns.map((a) => [a.id, a.name]));
+const nameOf = (id: string | null) => places.find((p) => p.id === id)?.name ?? "";
+const act = (type: string, id: string, on?: boolean) =>
+  demo
+    ? {}
+    : {
+        "data-post": "/api/owner/action",
+        "data-body": JSON.stringify({
+          type,
+          id,
+          on,
+          branch: type === "sold-out" ? branch : undefined,
+        }),
+      };
+const open = d.orders.filter((o) => o.status !== "collected");
+---
+<BranchPick {path} current={branch} label="Show branch" all="All four" />
+<div class="nums"><p><b>{peso(d.takings.total)}</b>paid today, {d.takings.n} {d.takings.n === 1 ? "order" : "orders"}</p><p><b>{open.length}</b>open orders</p></div>
+{!branch && <div class="scroll" tabindex="0" role="region" aria-label="Today by branch"><table><thead><tr><th scope="col">Today</th><th scope="col">Paid</th><th scope="col">Orders</th><th scope="col">Open</th></tr></thead><tbody>{d.byBranch.map((r) => <tr><th scope="row"><a href={`${path}?branch=${r.branch}`}>{nameOf(r.branch)}</a></th><td>{peso(r.total)}</td><td>{r.orders}</td><td>{r.openOrders}</td></tr>)}</tbody></table></div>}
+<p id="act-error" class="error" role="alert" hidden></p>
+<div class="cols">
+  <section aria-labelledby="o-h"><h2 id="o-h">Orders</h2>
+    {open.length === 0 && <p>No paid orders waiting. They show up here the moment they are paid.</p>}
+    <ul>{open.map((o) => <li><div class="top-line"><b>{o.pickupAt.slice(0, 10) === d.today ? "" : `${dayName(o.pickupAt.slice(0, 10))}, `}{clock(o.pickupAt.slice(11))}</b><span class:list={["state", o.status]}>{label[o.status]}</span></div>
+      {!branch && <p class="at">{nameOf(o.branch)}</p>}<p>{o.name}{o.cupName && <span class="display cup"> ni {o.cupName}</span>}</p>
+      <ul class="plain">{o.items.map((i) => <li>{i.qty} x {describe(i.id, i.size)}{i.addOns.length > 0 && ` + ${i.addOns.map((a) => addOn.get(a) ?? a).join(", ")}`}</li>)}</ul>
+      <p class="soft">{o.contact}, {peso(o.total)}</p>
+      {step[o.status] && <button class="btn btn-main" type="button" disabled={demo} {...act("advance-order", o.code)}>{step[o.status]}</button>}</li>)}</ul></section>
+  <section aria-labelledby="m-h"><h2 id="m-h">Message outbox</h2><p class="soft">Written automatically. Nothing is sent from this copy.</p>
+    <ul>{d.messages.map((m) => <li><b>{kinds[m.kind] ?? "Message"}</b><p>{m.body}</p><p class="soft">To {m.recipient}</p></li>)}</ul></section>
+</div>
+<section class="stock" aria-labelledby="s-h"><h2 id="s-h">Sold out today</h2>
+  {branch ? <><p>Tap an item to take it off the {nameOf(branch)} menu. Tap again to bring it back.</p>
+  {menu.sections.map((s) => <><h3>{s.name}</h3><div class="row">{s.items.map((i) => { const out = d.soldOut.some((x) => x.id === i.id); return <button type="button" class="chip" aria-pressed={String(out)} disabled={demo} {...act("sold-out", i.id, !out)}>{i.name}{out && ", sold out"}</button>; })}</div></>)}</> :
+  <>{d.soldOut.length === 0 ? <p>Nothing is sold out.</p> : <ul>{d.soldOut.map((x) => <li>{describe(x.id, "")}, {nameOf(x.branch)}</li>)}</ul>}<p>Choose a branch above to change its menu.</p></>}</section>
+<style>
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(30%, 11rem), 1fr)); gap: 0; border-radius: var(--round); background: var(--card); }
+  .nums p { padding: var(--s2) clamp(0.6rem, 2vw, 1.5rem); line-height: 1.3; } .nums b { display: block; font-size: var(--step-3); font-weight: 640; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; border-radius: var(--round); background: var(--card); margin-top: var(--s3); } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { padding: 0.7rem var(--s2); text-align: right; } th:first-child { text-align: left; } thead th { border-bottom: 1px solid var(--line); font-weight: 640; color: var(--soft); } tbody tr + tr { border-top: 1px solid var(--line); } tbody a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .nums { margin-top: var(--s3); } .at { font-weight: 640; }
+  @media (max-width: 30rem) { th, td { padding-inline: 0.35rem 0.6rem; } th:first-child { padding-left: 0.6rem; } .nums b { font-size: var(--step-2); } }
+  @media (max-width: 23rem) { th, td, th:first-child { padding-inline: 4px; font-size: 0.875rem; } }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--s3); margin-top: var(--s3); align-items: start; }
+  h2 { font-size: var(--step-2); margin-bottom: 0.6rem; }
+  .cols > section > ul { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+  .cols > section > ul > li { border-radius: var(--round); background: var(--card); padding: var(--s3) var(--s3); display: grid; gap: 0.45rem; justify-items: start; overflow-wrap: anywhere; }
+  .top-line { display: flex; justify-content: space-between; gap: 1rem; width: 100%; font-size: var(--step-1); }
+  .top-line > :last-child { white-space: nowrap; }
+  .state { border-radius: 99px; background: var(--lift); padding: 0.1rem 0.8rem; font-size: 1rem; align-self: center; font-weight: 640; } .state.paid { background: var(--orange); color: var(--dark); } .state.ready { background: var(--cream); color: var(--dark); } .state.refund_due { background: var(--error); color: var(--dark); }
+  .cup { font-size: 1.25rem; } .plain { width: 100%; } summary { min-height: 2.75rem; align-content: center; cursor: pointer; }
+  .stock { margin-top: var(--s5); display: grid; gap: 0.6rem; } .stock h3 { margin-top: var(--s2); }
+  .chip { min-height: 2.75rem; padding: 0.3rem 1.1rem; border: 0; border-radius: 99px; background: var(--lift); cursor: pointer; } .chip[aria-pressed="true"] { background: var(--cream); color: var(--dark); }
+  .chip:disabled { cursor: default; }
+</style>

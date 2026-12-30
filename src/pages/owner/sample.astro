@@ -1,0 +1,98 @@
+---
+import Board from "../../components/Board.astro";
+import { places } from "../../data/places.ts";
+import Base from "../../layouts/Base.astro";
+import type { Dashboard } from "../../server/owner.ts";
+import { manilaDay } from "../../server/schedule.ts";
+
+// Made-up guests, fixed in the page. This never reads the database.
+const today = manilaDay(Date.now());
+const line = (id: string, size: string, qty = 1, addOns: string[] = []) => ({
+  id,
+  size,
+  qty,
+  addOns,
+});
+const all: Dashboard = {
+  today,
+  takings: { total: 142600, n: 6 },
+  byBranch: [
+    { branch: "los-banos", total: 47300, orders: 2, openOrders: 1 },
+    { branch: "maginhawa", total: 36300, orders: 1, openOrders: 1 },
+    { branch: "bgc", total: 44700, orders: 1, openOrders: 1 },
+    { branch: "tagaytay", total: 14300, orders: 2, openOrders: 0 },
+  ],
+  orders: [
+    {
+      code: "a",
+      branch: "los-banos",
+      items: [line("common-latte", "hot", 2), line("cinnamon-roll", "regular")],
+      total: 37800,
+      pickupAt: `${today}T09:15`,
+      name: "Sample guest A",
+      contact: "0900 000 0001",
+      cupName: "Ana",
+      status: "ready",
+    },
+    {
+      code: "b",
+      branch: "maginhawa",
+      items: [line("matcha-latte", "hot", 1, ["oat"]), line("tuna-overload", "regular")],
+      total: 36300,
+      pickupAt: `${today}T09:30`,
+      name: "Sample guest B",
+      contact: "guest.b@example.com",
+      cupName: "Ben",
+      status: "preparing",
+    },
+    {
+      code: "c",
+      branch: "bgc",
+      items: [line("orange-espresso", "regular", 3)],
+      total: 44700,
+      pickupAt: `${today}T10:00`,
+      name: "Sample guest C",
+      contact: "0900 000 0003",
+      cupName: null,
+      status: "paid",
+    },
+  ],
+  soldOut: [
+    { branch: "tagaytay", id: "buko-pie-slice" },
+    { branch: "bgc", id: "cinnamon-roll" },
+  ],
+  messages: [
+    {
+      kind: "order-ready",
+      branch: "los-banos",
+      recipient: "0900 000 0001",
+      body: "Hi Ana, your order is ready at the Common-Grounds Los Baños counter.",
+      created_at: 0,
+    },
+    {
+      kind: "closing-report",
+      branch: "bgc",
+      recipient: "Owner",
+      body: "Closing report for BGC, yesterday. Paid orders: 31, ₱9,870.",
+      created_at: 0,
+    },
+  ],
+};
+const branch = places.find((p) => p.id === Astro.url.searchParams.get("branch"))?.id;
+const mine = (row: { branch: string | null }) => !branch || row.branch === branch;
+const sum = all.byBranch.filter(mine);
+const data: Dashboard = {
+  ...all,
+  takings: {
+    total: sum.reduce((t, r) => t + r.total, 0),
+    n: sum.reduce((t, r) => t + r.orders, 0),
+  },
+  orders: all.orders.filter(mine),
+  soldOut: all.soldOut.filter(mine),
+  messages: all.messages.filter(mine),
+};
+---
+<Base title="Sample dashboard, Common-Grounds Cafe" description="What the owner sees: orders, sold-out items and automatic messages." noindex>
+  <div class="lit"><div class="wrap inside"><h1>What the owner sees</h1><p class="lead">Sample data with made-up guests. Buttons are switched off here.</p><Board {data} {branch} path="/owner/sample" demo /></div></div>
+</Base>
+<style>.inside { padding-block: 7.5rem var(--s5); } h1 { font-size: var(--step-3); } .lead { margin-block: var(--s1) var(--s3); }</style>

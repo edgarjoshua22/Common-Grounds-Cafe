@@ -1,0 +1,33 @@
+---
+import Photo from "../components/Photo.astro";
+import { frameOf } from "../data/stage.ts";
+import Base from "../layouts/Base.astro";
+---
+<Base title="Our ground: how Common-Grounds started" description="A neighbourhood cafe opened in Los Baños in 2022 as a neutral place for everyone, with its own blend and baristas trained from zero.">
+  <article class="lit">
+    <header class="wrap first-part"><h1>A neutral place, with very good coffee</h1><p class="lead">Common-Grounds opened in Los Baños in 2022. The name was the whole plan.</p></header>
+    <Photo class="wide" name="night" width={1080} height={607} sizes="100vw" alt="Guests along the bar at night, under a wall that reads pouring moments" />
+    <div class="wrap two pad"><h2>Coffee is what we sold. Time is what people came for.</h2><div><p>It was built as common ground: whatever your faith, your gender or your politics, you sat at the same counter and were safe there. Accepted, not judged.</p><p>Students, neighbours, people on their way home from a long shift. It opened at seven for the early ones and closed at eleven for the tired ones.</p></div></div>
+    <div class="wrap crew"><Photo name="crew" width={1080} height={1080} alt="Three of the crew behind the bar, beside the letter-board menu" /><div><h2>Nobody arrived a barista</h2><p>The owner is picky about taste, so everyone was trained from the ground up. They learned to taste espresso first, then to calibrate it, and kept doing it so the cup on Friday matched the one on Monday.</p><p>The blend is our own, sorted from different sources. It sits between commercial and specialty: easy to like, worth paying attention to.</p></div></div>
+    <div class="wrap makers pad"><h2>Then they made things up</h2>
+      <a href="/menu?add=orange-espresso"><img src={frameOf("orange-espresso-iced", 0)} width="720" height="840" loading="lazy" alt="Orange Espresso in an iced cup" /><b>Orange Espresso</b><span class="soft">by the owner</span></a>
+      <a href="/menu?add=matcha-latte&size=hot"><img src={frameOf("matcha-latte-hot", 0)} width="720" height="840" loading="lazy" alt="Hot matcha latte with latte art" /><b>Matcha Latte</b><span class="soft">with latte art when hot</span></a></div>
+    <div class="wrap two pad beans"><h2>Bring your own beans</h2><div><p>Some guests came in with a bag of something special and we brewed it together. Pour over, cold brew, whatever suited it. Then everyone tasted.</p><a class="btn" href="/menu">See what we pour</a></div></div>
+    <div class="wrap two pad shirts"><Photo name="shirts" width={1080} height={720} alt="Two people on the stairs wearing Common-Grounds shirts" /><div><h2>People wore it, too</h2><p>The logo changed a lot over the years. The two mugs stayed: one outlined, one filled in, always touching.</p><p class="soft">The cafe has since closed. This site rebuilds it as the cafe it could have grown into, in <a href="/visit">four places</a>.</p></div></div>
+  </article>
+</Base>
+<style>
+  h1 { max-width: 13ch; }
+  :global(.wide img) { width: 100%; height: min(78svh, 46rem); object-fit: cover; mask: linear-gradient(#0000, #000 14%, #000 82%, #0000); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--s5); align-items: center; }
+  .two > div, .crew > div { display: grid; gap: var(--s2); justify-items: start; }
+  .crew { display: grid; grid-template-columns: 5fr 6fr; gap: var(--s5); align-items: center; }
+  .crew :global(img), .shirts :global(img) { width: 100%; border-radius: var(--round); }
+  .makers { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s4); }
+  .makers h2 { grid-column: 1 / -1; text-align: center; }
+  .makers a { display: grid; justify-items: center; text-align: center; text-decoration: none; }
+  .makers img { width: min(100%, 30rem); margin-bottom: -1rem; mask: linear-gradient(90deg, #0000, #000 12%, #000 80%, #0000), linear-gradient(#000 78%, #0000 96%); mask-composite: intersect; }
+  .makers b { font-size: var(--step-1); font-weight: 680; }
+  .beans { border-block: 1px solid var(--line); }
+  @media (max-width: 44rem) { .two, .crew { grid-template-columns: 1fr; } .makers { gap: 0 var(--s1); } :global(.wide img) { object-position: 82% 50%; } }
+</style>

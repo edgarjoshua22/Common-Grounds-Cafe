@@ -1,0 +1,64 @@
+---
+import menu from "../../data/menu.json";
+import { places } from "../../data/places.ts";
+import Base from "../../layouts/Base.astro";
+import { clock, dayName, peso } from "../../scripts/client.ts";
+import { getDb } from "../../server/db.ts";
+import { ApiError } from "../../server/input.ts";
+import { getOrder } from "../../server/orders.ts";
+import { describe } from "../../server/owner.ts";
+import { checkPayment } from "../../server/payments.ts";
+
+const code = Astro.params.code ?? "";
+const load = () => {
+  try {
+    return getOrder(getDb(), code);
+  } catch (e) {
+    if (e instanceof ApiError) return null;
+    throw e;
+  }
+};
+await checkPayment(getDb(), code).catch(() => {});
+const order = load();
+if (!order) Astro.response.status = 404;
+const place = places.find((p) => p.id === order?.branch);
+const extras = new Map(menu.addOns.map((a) => [a.id, a.name]));
+const words: Record<string, [string, string]> = {
+  awaiting_payment: [
+    "Waiting for payment",
+    "We hold this order for 15 minutes. After that it is released.",
+  ],
+  paid: ["Paid. We have your order", "The bar starts on it close to your pickup time."],
+  preparing: ["Being made now", "Your name is going on the cup."],
+  ready: ["Ready at the counter", "Say the name on the cup."],
+  collected: ["Picked up", "Thank you for coming by."],
+  cancelled: [
+    "Released",
+    "This order was not paid in time, so nothing was charged. You can order again.",
+  ],
+  refund_due: [
+    "Refund on the way",
+    "Your payment came in after the order was released. The owner has been told to refund it.",
+  ],
+};
+const [head, sub] = order
+  ? words[order.status]
+  : ["No order here", "Check the link, or start a new order."];
+const done = order && ["collected", "cancelled", "refund_due"].includes(order.status);
+---
+<Base quiet title={`${head}, Common-Grounds Cafe`} description="Your pickup order." noindex>
+  <div class="wrap alone"><div class="slip" data-watch={order && !done ? `/api/orders/${code}` : undefined} data-status={order?.status}>
+    <h1>{head}</h1><p class="lead">{sub}</p>
+    {order && <>
+      <dl class="facts"><dt>At</dt><dd>{place?.name}{place?.concept && " (concept branch)"}</dd><dt>Pickup</dt><dd>{dayName(order.pickupAt.slice(0, 10))}, {clock(order.pickupAt.slice(11))}</dd>
+        {order.items.map((i) => <><dt>{i.qty} x</dt><dd>{describe(i.id, i.size)}{i.addOns.length > 0 && ` with ${i.addOns.map((a) => extras.get(a) ?? a).join(", ")}`}</dd></>)}
+        {order.cupName && <><dt>On the cup</dt><dd class="display cup">{order.cupName}</dd></>}
+        <dt>Total</dt><dd>{peso(order.total)}</dd></dl>
+      {order.status === "awaiting_payment" && <button class="btn btn-main" type="button" data-post={`/api/orders/${code}/checkout`}>Continue to test payment</button>}
+      <p id="act-error" class="error" role="alert" hidden></p>
+      {!done && <p class="soft">This page updates by itself. Keep the link to come back to it.</p>}</>}
+    <div class="row"><a class="btn" href={place ? `/menu?branch=${place.id}` : "/menu"}>Back to the menu</a><button class="btn" type="button" data-desk>Ask us</button></div>
+  </div></div>
+</Base>
+<style>.cup { font-size: 1.6rem; }</style>
+<script>import "../../scripts/act.ts";</script>

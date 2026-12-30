@@ -1,0 +1,39 @@
+---
+import Building from "../../components/Building.astro";
+import Photo from "../../components/Photo.astro";
+import { places } from "../../data/places.ts";
+import Base from "../../layouts/Base.astro";
+
+const at = places.findIndex((x) => x.id === Astro.params.branch);
+if (at < 0) return new Response(null, { status: 404 });
+const p = places[at];
+const next = places[(at + 1) % places.length];
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Centtro Mall, Lopez Avenue, Los Baños, Laguna")}`;
+---
+<Base title={`${p.name}: ${p.title.toLowerCase()}, Common-Grounds Cafe`} description={`${p.line} Open every day, ${p.hoursText}.`}>
+  <article>
+    <header class="wall"><Building first place={p} sizes="100vw" /><div class="wrap"><h1>{p.name}</h1><p class="lead">{p.line}</p></div></header>
+    <div class="wrap two pad">
+      <div class="text"><h2>{p.title}</h2>{p.story.map((s) => <p>{s}</p>)}
+        <p class="soft">{p.concept ? "This branch is a concept. The interior and scale model are imagined. There is nothing to visit yet." : "The real cafe has closed, so please do not make the trip. This page shows how a working one would guide you."}</p><Photo name={p.img} width={p.w} height={p.h} alt={p.alt} /></div>
+      <div class="slip"><dl class="facts"><dt>{p.concept ? "Would be" : "Where"}</dt><dd>{p.address}</dd><dt>Hours</dt><dd>Every day, {p.hoursText}</dd></dl>
+        <div class="row"><a class="btn btn-main" href={`/menu?branch=${p.id}`}>Order for pickup</a>{!p.concept && <a class="btn" href={map} rel="noopener">Open in Google Maps</a>}</div></div>
+    </div>
+    <a class="next" href={`/visit/${next.id}`}><span class="wrap"><span>Next place</span><b>{next.name}</b></span></a>
+  </article>
+</Base>
+<style>
+  .wall { position: relative; display: grid; }
+  .wall > :global(*) { grid-area: 1 / 1; min-width: 0; }
+  .wall :global(.building) { border-radius: 0; mask: linear-gradient(#000 55%, #0000); }
+  .wall :global(figcaption) { display: none; }
+  .wall :global(img) { height: clamp(30rem, 88svh, 60rem); }
+  .wall .wrap { align-self: end; z-index: 1; display: grid; gap: var(--s1); padding-bottom: var(--s3); text-shadow: 0 2px 24px rgb(0 0 0 / 0.6); }
+  h1 { font-size: clamp(3.4rem, 1.4rem + 9vw, 9rem); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s5); align-items: start; }
+  .text { display: grid; gap: var(--s2); } .text :global(img) { border-radius: var(--round); } .slip { width: 100%; }
+  .next { display: block; text-decoration: none; padding-block: var(--s4); margin-bottom: calc(-1 * var(--s6)); border-top: 1px solid var(--line); transition: background-color 240ms; }
+  @media (hover: hover) and (pointer: fine) { .next:hover { background: var(--card); } }
+  .next .wrap { display: grid; gap: 0.4rem; } .next .wrap span { color: var(--soft); } .next b { font-size: var(--step-4); font-weight: 680; line-height: 1; letter-spacing: -0.035em; }
+  @media (max-width: 52rem) { .two { grid-template-columns: 1fr; } }
+</style>

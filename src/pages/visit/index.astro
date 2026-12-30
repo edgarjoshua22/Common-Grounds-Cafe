@@ -1,0 +1,22 @@
+---
+import Building from "../../components/Building.astro";
+import { places } from "../../data/places.ts";
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Visit: our four places, Common-Grounds Cafe" description="The first Common-Grounds in Los Baños, and concept branches for Maginhawa, BGC and Tagaytay, with hours for each.">
+  <div class="lit"><header class="wrap first-part"><h1>Four places, same coffee</h1><p class="lead">Los Baños was real and has closed. The other three are ideas for where it could go, so please do not make the trip.</p></header>
+  <ul class="wrap list">{places.map((p, i) => <li>
+    <Building place={p} first={i === 0} />
+    <div><h2>{p.name}</h2><p>{p.line}</p>
+      <dl class="facts"><dt>{p.concept ? "Would be" : "Where"}</dt><dd>{p.address}</dd><dt>Hours</dt><dd>Every day, {p.hoursText}</dd></dl>
+      <div class="row"><a class="btn btn-main" href={`/menu?branch=${p.id}`}>Order from {p.name}</a><a class="btn" href={`/visit/${p.id}`} aria-label={`See the building: ${p.name}`}>See the building</a></div></div>
+  </li>)}</ul></div>
+</Base>
+<style>
+  h1 { max-width: 12ch; }
+  .list { display: grid; gap: var(--s6); }
+  .list li { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s4); align-items: center; }
+  .list li:nth-child(even) { grid-template-columns: 5fr 7fr; } .list li:nth-child(even) > div { order: -1; }
+  .list li > div { display: grid; gap: var(--s2); }
+  @media (max-width: 52rem) { .list li, .list li:nth-child(even) { grid-template-columns: 1fr; gap: var(--s2); } .list li:nth-child(even) > div { order: 0; } }
+</style>

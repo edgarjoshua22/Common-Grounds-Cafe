@@ -1,0 +1,32 @@
+---
+import Deliver from "../../components/Deliver.astro";
+import Base from "../../layouts/Base.astro";
+import { peso } from "../../scripts/client.ts";
+import { getDb } from "../../server/db.ts";
+import { ApiError } from "../../server/input.ts";
+import { getOrder } from "../../server/orders.ts";
+import { usesLocalTest } from "../../server/payments.ts";
+
+const code = Astro.params.code ?? "";
+const load = () => {
+  try {
+    return getOrder(getDb(), code);
+  } catch (e) {
+    if (e instanceof ApiError) return null;
+    throw e;
+  }
+};
+const order = usesLocalTest() ? load() : null;
+if (!order || order.status !== "awaiting_payment")
+  return Astro.redirect(`/order/${encodeURIComponent(code)}`);
+---
+<Base quiet title="Test payment, Common-Grounds Cafe" description="Test payment page." noindex>
+  <div class="wrap alone"><div class="slip"><h1>Test payment</h1>
+    <p class="lead">This page stands in for PayMongo, where a guest would pay by GCash or card. No card details, no real money.</p>
+    <dl class="facts"><dt>To pay</dt><dd>{peso(order.total)}</dd></dl>
+    <p id="act-error" class="error" role="alert" hidden></p>
+    <div class="row"><button class="btn btn-main" type="button" data-post={`/api/orders/${code}/test-pay`} data-then={`/order/${code}`}>Approve test payment</button><a class="btn" href={`/order/${code}`}>Not now</a></div>
+    <Deliver />
+  </div></div>
+</Base>
+<script>import "../../scripts/act.ts";</script>

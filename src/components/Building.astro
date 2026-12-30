@@ -1,0 +1,31 @@
+---
+import type { Place } from "../data/places.ts";
+import Photo from "./Photo.astro";
+
+interface Props {
+  place: Place;
+  sizes?: string;
+  first?: boolean;
+}
+const { place: p, sizes, first } = Astro.props;
+---
+<figure class="building" data-place={p.id} style={`view-transition-name: place-${p.id}`}>
+  <Photo name={`room-${p.id}`} width={1600} height={900} alt={`${p.name} interior concept, ${p.title.toLowerCase()}`} {sizes} {first} />
+  <figcaption>{p.concept ? "Concept interior" : "Los Baños reimagined"}</figcaption>
+</figure>
+<style>
+  .building { overflow: hidden; position: relative; border-radius: var(--round); }
+  .building :global(img) { width: 100%; object-fit: cover; }
+  figcaption { position: absolute; left: 0; bottom: 0; padding: .9rem 1.2rem; font-size: .85rem; text-shadow: 0 1px 6px #000; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .building :global(img) {
+        --track: view();
+        animation: step-inside linear both;
+        animation-timeline: var(--track);
+        animation-range: entry 0% cover 55%;
+      }
+      @keyframes step-inside { from { transform: scale(1.13); } to { transform: scale(1); } }
+    }
+  }
+</style>

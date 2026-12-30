@@ -1,0 +1,26 @@
+---
+// Placeholders: the cafe has no page on either app, so a tap says what would happen.
+const apps = ["GrabFood", "foodpanda"];
+---
+<div class="deliver" role="group" aria-labelledby="deliver-h">
+  <p id="deliver-h">Or have it delivered</p>
+  <div>{apps.map((name) => <button type="button" data-deliver={name}>{name}</button>)}</div>
+  <p class="said" role="status"></p>
+</div>
+<script>
+  for (const box of document.querySelectorAll(".deliver"))
+    box.addEventListener("click", (e) => {
+      const app = (e.target as HTMLElement).dataset.deliver;
+      if (app)
+        box.querySelector(".said")!.textContent =
+          `This would open our page on ${app}. It is only a placeholder here.`;
+    });
+</script>
+<style>
+  .deliver { display: grid; gap: 0.6rem; padding-top: var(--s2); border-top: 1px solid var(--line); font-weight: 640; }
+  .deliver div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .deliver button { min-height: 3rem; border: 0; border-radius: 99px; background: var(--lift); cursor: pointer; }
+  .said { font-size: var(--step--1); font-weight: 400; color: var(--soft); } .said:empty { display: none; }
+  @media (hover: hover) and (pointer: fine) { .deliver button:hover { background: color-mix(in oklab, var(--cream) 22%, var(--dark)); } }
+  @media (scripting: none) { .deliver { display: none; } }
+</style>

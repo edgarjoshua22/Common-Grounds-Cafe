@@ -4,6 +4,8 @@ Scroll one latte from the bean to the table, then turn the menu in 3D, put your 
 
 ![Scrolling through the site](docs/demo/common-grounds-demo.gif)
 
+**Live:** https://common-grounds-cafe.onrender.com (the first visit can take a minute while the free server wakes up)
+
 *Common-Grounds in Los Baños was real, opened in 2022 and has closed. This is a concept site: the other three branches are ideas, their pictures are made up, and payments are tests.*
 
 `Astro` `TypeScript` `WebGL` `Node` `SQLite` `Blender` `PayMongo (test mode)` `Messenger webhook`
